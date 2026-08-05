@@ -11,7 +11,8 @@
 
 ## 📸 Captura de Tela
 
-![doro](https://github.com/user-attachments/assets/4ed08ea0-e050-45c4-b118-dfd9a36cfb72)
+<img width="1366" height="582" alt="Doro" src="https://github.com/user-attachments/assets/f483156b-3f6f-4f1e-bf42-394a2a2c75dc" />
+
 
 ## 🖼️ Funcionalidades
 
