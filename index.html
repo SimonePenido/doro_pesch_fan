@@ -11,18 +11,53 @@
 </head>
 
 <body>
-    <header class="hero">
-        <nav>
-            <ul>
-                <li><a href="https://www.instagram.com/dorometalqueen/" target="_blank">Instagram</a></li>
-                <li><a href="https://www.doromusic.de/" target="_blank">Oficial</a></li>
-            </ul>
-        </nav>
+<header class="hero" id="topo">
+  <!-- Mídia de fundo (renderizada sob demanda via JS no desktop) -->
+  <div class="hero-media" aria-hidden="true">
+    <video
+      class="hero-video"
+      data-src="video/doro_video.mp4"
+      poster="images/doro_hero_um.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="none"
+    ></video>
+  </div>
 
-        <div class="hero-content">
-            <h1>Doro Pesch</h1>
-        </div>
-    </header>
+  <!-- Camada de contraste -->
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- Navegação Principal -->
+  <nav class="navbar" aria-label="Navegação principal">
+    <a href="#topo" class="brand" aria-label="Doro Pesch - Início">DORO</a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      aria-label="Abrir menu de navegação"
+    >
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <ul class="nav-list" id="nav-menu">
+      <li><a href="#sobre" class="nav-link">Sobre</a></li>
+      <li><a href="#galeria" class="nav-link">Galeria</a></li>
+      <li><a href="#playlist" class="nav-link">Playlist</a></li>
+    </ul>
+  </nav>
+
+  <!-- Conteúdo Principal do Hero -->
+  <div class="hero-content">
+    <h1>Doro Pesch</h1>
+    <p class="hero-subtitle">The Queen of Heavy Metal</p>
+  </div>
+</header>
 
     <main>
         <section class="intro">
@@ -82,7 +117,7 @@ Ela assinou recentemente com a AFM Records. Em 2006, Doro interpretou a personag
             <p>Confira algumas fotos de Cristina Scabbia, clique na imagem para visualizar:</p>
             <div class="galeria-container">
                 <img src="images/gallery1.jpg" alt="Imagem 1">
-                <img src="images/gallery2.jpg" alt="Imagem 2">
+                <img src="images/gallery2.webp" alt="Imagem 2">
                 <img src="images/gallery4.jpg" alt="Imagem 4">
                 <img src="images/gallery3.jpg" alt="Imagem 3">
                 <img src="images/gallery5.jpg" alt="Imagem 5">

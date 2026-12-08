@@ -35,58 +35,227 @@ body {
 }
 
 /* Estilo do cabeçalho */
-.hero {
-    background-image: url(images/doro-pesch-dorothee-warlock.jpg);
-    height: 600px;
-    background-size: cover;
-    background-position: left center;
-    padding-top: 1px;
+:root {
+  --color-text: #ffffff;
+  --color-accent: #d9a84e;
+  --color-bg-fallback: #121212;
+  --color-drawer-bg: rgba(15, 15, 15, 0.96);
+  --overlay-gradient: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.65) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  --header-height-mobile: 75vh;
+  --header-height-desktop: 90vh;
+  --nav-height: 4.5rem;
+  --transition-speed: 0.3s;
 }
 
+/* Reset básico para o componente */
+.hero *,
+.hero *::before,
+.hero *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Container Principal (Mobile-First com imagem estática) */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: var(--header-height-mobile);
+  color: var(--color-text);
+  background-color: var(--color-bg-fallback);
+  background-image: url("images/hero-fallback.jpg");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* Mídia e Overlay */
+.hero-media,
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-video {
+  display: none; /* Oculto no mobile */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  background: var(--overlay-gradient);
+  z-index: 1;
+}
+
+/* Barra de Navegação */
+.navbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  padding: 0 1.5rem;
+}
+
+.brand {
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+}
+
+/* Botão Hambúrguer (Mobile) */
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.hamburger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-text);
+  transition: transform var(--transition-speed) ease, opacity var(--transition-speed) ease;
+}
+
+/* Animação do Hambúrguer para "X" */
+.menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Menu Gaveta / Dropdown (Mobile) */
+.nav-list {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(75vw, 300px);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  background-color: var(--color-drawer-bg);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform var(--transition-speed) ease, visibility var(--transition-speed) ease;
+  z-index: 15;
+}
+
+.nav-list.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.nav-link {
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--color-accent);
+  outline: none;
+}
+
+/* Conteúdo Central */
 .hero-content {
-    margin: 200px auto 0;
-    width: 90%;
-    text-align: center;
-    color: var(--text-color);
-    letter-spacing: .7em;
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
 }
 
 .hero-content h1 {
-    font-size: 4rem;
-    text-shadow: 3px 3px 3px black;
-    text-transform: uppercase;
-    margin-bottom: 0;
-    color: var(--primary-color);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
 }
 
-.hero nav ul {
-    margin: 20px 80px 0 0;
-    text-align: right;
+.hero-subtitle {
+  margin-top: 0.5rem;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  color: var(--color-accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
-.hero nav li {
-    display: inline-block;
-    list-style-type: none;
-    border: 1px solid var(--primary-color);
-    border-radius: 10px;
-    margin-left: 16px;
-}
+/* =========================================
+   BREAKPOINT DESKTOP (Acima de 768px)
+   ========================================= */
+@media (min-width: 769px) {
+  .hero {
+    min-height: var(--header-height-desktop);
+  }
 
-.hero nav a {
-    background-color: rgba(0, 0, 0, .3);
-    padding: 16px;
+  .hero-video {
     display: block;
-    color: white;
-    text-decoration: none;
-    text-transform: uppercase;
-    font-size: 12px;
-    letter-spacing: 2px;
-    border-radius: 10px;
+  }
+
+  .navbar {
+    padding: 0 4rem;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-list {
+    position: static;
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    gap: 2.5rem;
+    background: transparent;
+    transform: none;
+    visibility: visible;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+  }
 }
 
-.hero nav a:hover {
-    background-color: rgba(0, 0, 0, .5);
-}
+
+
+
+
+
+
 
 h2 {
     text-align: center;

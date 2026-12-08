@@ -61,3 +61,83 @@ function changeImage(newIndex) {
 images.forEach((img, index) => {
     img.addEventListener('click', () => openImageInFullscreen(index));
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector(".nav-list");
+  const navLinks = document.querySelectorAll(".nav-link");
+  const heroVideo = document.querySelector(".hero-video");
+
+  // Breakpoint sincronizado com o CSS (acima de 768px)
+  const desktopQuery = window.matchMedia("(min-width: 769px)");
+
+  /* -----------------------------------------
+     1. Controle do Menu Mobile
+  ----------------------------------------- */
+  function toggleMenu(forceClose = false) {
+    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+    const nextState = forceClose ? false : !isExpanded;
+
+    menuToggle.setAttribute("aria-expanded", String(nextState));
+    menuToggle.setAttribute(
+      "aria-label",
+      nextState ? "Fechar menu de navegação" : "Abrir menu de navegação"
+    );
+    navMenu.classList.toggle("is-open", nextState);
+  }
+
+  menuToggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleMenu();
+  });
+
+  // Fechar ao clicar em qualquer link
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => toggleMenu(true));
+  });
+
+  // Fechar ao clicar fora da gaveta
+  document.addEventListener("click", (event) => {
+    const isClickInsideMenu = navMenu.contains(event.target);
+    const isClickOnButton = menuToggle.contains(event.target);
+
+    if (!isClickInsideMenu && !isClickOnButton && navMenu.classList.contains("is-open")) {
+      toggleMenu(true);
+    }
+  });
+
+  // Fechar com a tecla ESC (acessibilidade)
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navMenu.classList.contains("is-open")) {
+      toggleMenu(true);
+      menuToggle.focus();
+    }
+  });
+
+  /* -----------------------------------------
+     2. Controle de Performance do Vídeo
+  ----------------------------------------- */
+  function handleMediaState(e) {
+    if (!heroVideo) return;
+
+    if (e.matches) {
+      // Desktop: injeta o src apenas na primeira vez que entra no modo desktop
+      if (!heroVideo.getAttribute("src") && heroVideo.dataset.src) {
+        heroVideo.src = heroVideo.dataset.src;
+        heroVideo.load();
+      }
+      heroVideo.play().catch(() => {
+        // Ignora bloqueios silenciosos de autoplay caso o usuário tenha economia de energia ativa
+      });
+    } else {
+      // Mobile: pausa imediatamente e fecha o menu caso estivesse aberto
+      heroVideo.pause();
+      toggleMenu(true);
+    }
+  }
+
+  // Executa no carregamento inicial e escuta mudanças de viewport
+  handleMediaState(desktopQuery);
+  desktopQuery.addEventListener("change", handleMediaState);
+});
