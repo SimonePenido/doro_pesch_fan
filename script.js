@@ -141,3 +141,52 @@ document.addEventListener("DOMContentLoaded", () => {
   handleMediaState(desktopQuery);
   desktopQuery.addEventListener("change", handleMediaState);
 });
+
+// Executa a section sobre
+document.addEventListener("DOMContentLoaded", () => {
+  const sliderContainer = document.querySelector(".sobre-hero-slider");
+  const heroSlides = document.querySelectorAll(".sobre-hero-slider .hero-slide");
+
+  if (!sliderContainer || heroSlides.length <= 1) return;
+
+  let currentSlide = 0;
+  let sliderTimer = null;
+  const SLIDE_INTERVAL = 3000; // 3 segundos
+
+  function nextHeroSlide() {
+    heroSlides[currentSlide].classList.remove("is-active");
+    currentSlide = (currentSlide + 1) % heroSlides.length;
+    heroSlides[currentSlide].classList.add("is-active");
+  }
+
+  function startHeroSlider() {
+    if (!sliderTimer) {
+      sliderTimer = setInterval(nextHeroSlide, SLIDE_INTERVAL);
+    }
+  }
+
+  function stopHeroSlider() {
+    clearInterval(sliderTimer);
+    sliderTimer = null;
+  }
+
+  // Pausa ao passar o cursor sobre a imagem
+  sliderContainer.addEventListener("mouseenter", stopHeroSlider);
+  sliderContainer.addEventListener("mouseleave", startHeroSlider);
+
+  // Ativa o temporizador apenas quando o carrossel estiver visível na viewport
+  const visibilityObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          startHeroSlider();
+        } else {
+          stopHeroSlider();
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  visibilityObserver.observe(sliderContainer);
+});

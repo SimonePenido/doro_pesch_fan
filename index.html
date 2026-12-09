@@ -6,101 +6,159 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet" />
     <title> Doro Pesch Fan</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-<header class="hero" id="topo">
-  <!-- Mídia de fundo (renderizada sob demanda via JS no desktop) -->
-  <div class="hero-media" aria-hidden="true">
-    <video
-      class="hero-video"
-      data-src="video/doro_video.mp4"
-      poster="images/doro_hero_um.jpg"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="none"
-    ></video>
-  </div>
+    <header class="hero" id="topo">
+        <!-- Mídia de fundo (renderizada sob demanda via JS no desktop) -->
+        <div class="hero-media" aria-hidden="true">
+            <video class="hero-video" data-src="video/doro_video.mp4" poster="images/doro_hero_um.jpg" autoplay muted
+                loop playsinline preload="none"></video>
+        </div>
 
-  <!-- Camada de contraste -->
-  <div class="hero-overlay" aria-hidden="true"></div>
+        <!-- Camada de contraste -->
+        <div class="hero-overlay" aria-hidden="true"></div>
 
-  <!-- Navegação Principal -->
-  <nav class="navbar" aria-label="Navegação principal">
-    <a href="#topo" class="brand" aria-label="Doro Pesch - Início">DORO</a>
+        <!-- Navegação Principal -->
+        <nav class="navbar" aria-label="Navegação principal">
+            <a href="#topo" class="brand" aria-label="Doro Pesch - Início">DORO</a>
 
-    <button
-      type="button"
-      class="menu-toggle"
-      aria-expanded="false"
-      aria-controls="nav-menu"
-      aria-label="Abrir menu de navegação"
-    >
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-    </button>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu"
+                aria-label="Abrir menu de navegação">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
 
-    <ul class="nav-list" id="nav-menu">
-      <li><a href="#sobre" class="nav-link">Sobre</a></li>
-      <li><a href="#galeria" class="nav-link">Galeria</a></li>
-      <li><a href="#playlist" class="nav-link">Playlist</a></li>
-    </ul>
-  </nav>
+            <ul class="nav-list" id="nav-menu">
+                <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                <li><a href="#carreira" class="nav-link">Carreira</a></li>
+                <li><a href="#galeria" class="nav-link">Galeria</a></li>
+                <li><a href="#discografia" class="nav-link">Discografia</a></li>
+                <li><a href="#playlist" class="nav-link">Playlist</a></li>
+            </ul>
+        </nav>
 
-  <!-- Conteúdo Principal do Hero -->
-  <div class="hero-content">
-    <h1>Doro Pesch</h1>
-    <p class="hero-subtitle">The Queen of Heavy Metal</p>
-  </div>
-</header>
+        <!-- Conteúdo Principal do Hero -->
+        <div class="hero-content">
+            <h1>Doro Pesch</h1>
+            <p class="hero-subtitle">The Queen of Heavy Metal</p>
+        </div>
+    </header>
 
     <main>
-        <section class="intro">
+        <section class="sobre-section" id="sobre" aria-labelledby="sobre-titulo">
             <div class="container">
-                <h2>Sobre Doro Pesch</h2>
+                <!-- Título H2 mantido para herdar o estilo da página -->
+                <h2 class="h2-sublinhado" id="sobre-titulo">Sobre</h2>
+
+                <!-- Parágrafo 1 -->
                 <p>
-                Nascida em 3 de junho de 1964 na Alemanha, é uma cantora e compositora conhecida mundialmente como a Rainha do Metal. Ela alcançou a fama nos anos 1980 como vocalista da banda de heavy metal Warlock, antes de iniciar uma bem-sucedida carreira solo.
+                    Nascida em 3 de junho de 1964 em Düsseldorf, na Alemanha, Doro Pesch começou a cantar ainda muito
+                    jovem e sonhava em transformar sua paixão pela música em profissão. Conhecida mundialmente como a
+                    "Rainha do Metal", ela ganhou destaque nos anos 1980 como vocalista da banda Warlock. Carismática,
+                    determinada e próxima dos fãs, Doro construiu uma trajetória marcada pela autenticidade. Fora dos
+                    palcos, é reconhecida por seu jeito direto, sua calorosa capacidade de lidar com o público e seu
+                    profundo respeito pela música e pelos músicos que admira.
                 </p>
 
-                <p>
-               Depois de diversas mudanças na banda e Doro ter sido a única membro da formação original, o Force Majeure que seria o quinto álbum da banda foi lançado somente sob o nome Doro, deixando de se chamar Warlock e dando início à sua carreira solo. É considerada a Rainha do Metal.
-                <div>
-                    <img src="images/queen.jpg" class="imageminicio" alt="Doro Pesch">
+                <!-- Dupla de imagens (480x600) ANTES do parágrafo 2 -->
+                <div class="sobre-comparativo" aria-label="Doro Pesch: antes e atualmente">
+                    <figure class="comparativo-card">
+                        <img src="images/body_1.jpg" alt="Doro Pesch jovem no início da carreira" width="480"
+                            height="600" loading="lazy" />
+                        <figcaption>Anos 80</figcaption>
+                    </figure>
+
+                    <figure class="comparativo-card">
+                        <img src="images/body_2.jpg" alt="Doro Pesch atualmente" width="480" height="600"
+                            loading="lazy" />
+                        <figcaption>Atualmente</figcaption>
+                    </figure>
                 </div>
+
+                <!-- Parágrafo 2 -->
+                <p>
+                    Após diversas mudanças na formação do Warlock e com Doro permanecendo como a única integrante
+                    original,
+                    o álbum <em>Force Majeure</em> foi lançado em 1989 sob o nome Doro, marcando oficialmente o início
+                    de sua carreira solo. Ela enfrentou desafios importantes ao se impor em uma indústria dominada por
+                    homens, além de defender sua identidade artística diante de mudanças no mercado e das perdas de
+                    companheiros de banda. Mesmo assim, manteve uma agenda intensa de turnês e passou a ser admirada por
+                    sua persistência.
+                    Visualmente, tornou-se uma das imagens mais marcantes do heavy metal: costuma usar cabelos longos,
+                    roupas de couro, botas fortes, maquiagem expressiva e símbolos de onças, que fazem referência ao
+                    nome de seu grupo. Como curiosidade, Doro é conhecida por celebrar fãs em cada show, cantar com
+                    artistas de diferentes gerações e continuar fiel ao espírito dos clássicos do metal.
                 </p>
+
+                <!-- Carrossel das 3 imagens grandes (80% de largura, troca a cada 3s) ABAIXO do parágrafo 2 -->
+                <div class="sobre-hero-slider" aria-roledescription="carrossel"
+                    aria-label="Galeria em destaque de Doro Pesch">
+                    <img src="images/doro_hero_um.jpg" class="hero-slide is-active"
+                        alt="Doro Pesch em apresentação ao vivo 1" />
+                    <img src="images/doro_hero_dois.jpg" class="hero-slide" alt="Doro Pesch em apresentação ao vivo 2"
+                        loading="lazy" />
+                    <img src="images/doro_hero_tres.jpg" class="hero-slide" alt="Doro Pesch em apresentação ao vivo 3"
+                        loading="lazy" />
+                    <img src="images/doro_hero_quatro.jpg" class="hero-slide" alt="Doro Pesch em apresentação ao vivo 3"
+                        loading="lazy" />
+                    <img src="images/doro_hero_cinco.jpg" class="hero-slide" alt="Doro Pesch em apresentação ao vivo 3"
+                        loading="lazy" />
+
+                </div>
             </div>
         </section>
 
-        <section class="career">
+        <section class="career" id="carreira" aria-labelledby="carreira-titulo">
             <div class="container">
-            <h2>Carreira</h2>
-            <p>
-A primeira gravação produzida por Doro foi um demo de 7 faixas com uma de suas primeiras bandas, Snakebite, em 1980. Em 1981 ela se tornou membro da banda Beast, mas em 1982 deixou a banda para ingressar na Warlock.[1] Em 1987, depois do quarto álbum da Warlock, Triumph and Agony, e depois de muitas mudanças na formação da banda, Doro Pesch permaneceu como o única membro original da Warlock. Em 1989, a banda lança seu quinto álbum Force Majeure.
-            </p>
-            <p>
-                Seu contrato de dez anos com a Polygram expirou em 1995, quando ela assinou com a WEA (agora Warner Music Group). Em 1995, Doro fez sua primeira atuação em um programa de televisão alemão chamado "Verbotene Liebe" (Amor Proibido). Depois da turnê "Love Me In Black" em 1998, Doro rompeu com a WEA e assinou com a SPV Steamhammer, e recentemente com a AFM Records. Ela também assinou um acordo dos EUA.[2] Em 2000, ela cantou uma balada com Lemmy chamada "Alone Again", no álbum Calling the Wild.
-            </p>
+                <h2 class="h2-sublinhado">Carreira</h2>
+                <p>
+                    A primeira gravação produzida por Doro foi um demo de 7 faixas com uma de suas primeiras bandas,
+                    Snakebite, em 1980. Em 1981 ela se tornou membro da banda Beast, mas em 1982 deixou a banda para
+                    ingressar na Warlock.[1] Em 1987, depois do quarto álbum da Warlock, Triumph and Agony, e depois de
+                    muitas mudanças na formação da banda, Doro Pesch permaneceu como o única membro original da Warlock.
+                    Em 1989, a banda lança seu quinto álbum Force Majeure.
+                </p>
+                <p>
+                    Seu contrato de dez anos com a Polygram expirou em 1995, quando ela assinou com a WEA (agora Warner
+                    Music Group). Em 1995, Doro fez sua primeira atuação em um programa de televisão alemão chamado
+                    "Verbotene Liebe" (Amor Proibido). Depois da turnê "Love Me In Black" em 1998, Doro rompeu com a WEA
+                    e assinou com a SPV Steamhammer, e recentemente com a AFM Records. Ela também assinou um acordo dos
+                    EUA.[2] Em 2000, ela cantou uma balada com Lemmy chamada "Alone Again", no álbum Calling the Wild.
+                </p>
 
-            <div class="background-image"></div>
+                <div class="background-image"></div>
 
-            <p>
-                Em 2001, ela teve uma aparição no festival Wacken Open Air e cantou a música "Too Drunk to Fuck" com o Holy Moses. Em 2002, ela compôs a música Fight para a amiga Regina Halmich. No ano de 2003, ela cantou ao lado do vocalista Udo Dirkschneider com a banda U.D.O. Doro Pesch lançou a canção "Dancing with an Angel". Ela cantou ao vivo no Ministry-Antella, Florença, na Itália, em 25 de março de 2006 com Jorn Lande, tocando a música "All We Are".
-            </p>
-            <p>
-Ela assinou recentemente com a AFM Records. Em 2006, Doro interpretou a personagem "Meha" no "Anuk-Der Weg des Kriegers", filme rodado na Suíça e dirigido por Luke Gasser. Doro foi a cantora convidada no álbum After Forever da banda After Forever, acrescentando sua voz na música "Who I Am". No mesmo ano Doro passou pelo Brasil pela primeira vez no festival metálico Live'N'Louder. O show ocorreu na cidade de São Paulo, no dia 14 de Outubro de 2006.
-            </p>
+                <p>
+                    Em 2001, ela teve uma aparição no festival Wacken Open Air e cantou a música "Too Drunk to Fuck" com
+                    o Holy Moses. Em 2002, ela compôs a música Fight para a amiga Regina Halmich. No ano de 2003, ela
+                    cantou ao lado do vocalista Udo Dirkschneider com a banda U.D.O. Doro Pesch lançou a canção "Dancing
+                    with an Angel". Ela cantou ao vivo no Ministry-Antella, Florença, na Itália, em 25 de março de 2006
+                    com Jorn Lande, tocando a música "All We Are".
+                </p>
+                <p>
+                    Ela assinou recentemente com a AFM Records. Em 2006, Doro interpretou a personagem "Meha" no
+                    "Anuk-Der Weg des Kriegers", filme rodado na Suíça e dirigido por Luke Gasser. Doro foi a cantora
+                    convidada no álbum After Forever da banda After Forever, acrescentando sua voz na música "Who I Am".
+                    No mesmo ano Doro passou pelo Brasil pela primeira vez no festival metálico Live'N'Louder. O show
+                    ocorreu na cidade de São Paulo, no dia 14 de Outubro de 2006.
+                </p>
             </div>
         </section>
 
         <section class="video">
             <div class="container container-video">
                 <div class="video-wrapper">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/BkgEzRUzbRw?si=loDnqLjDDyUIFWXF" frameborder="0"
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/BkgEzRUzbRw?si=loDnqLjDDyUIFWXF"
+                        frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen></iframe>
                 </div>
@@ -112,35 +170,157 @@ Ela assinou recentemente com a AFM Records. Em 2006, Doro interpretou a personag
                 </div>
         </section>
 
-        <section id="galeria" class="container">
-            <h2>Galeria</h2>
-            <p>Confira algumas fotos de Cristina Scabbia, clique na imagem para visualizar:</p>
+
+        <section class="discography-section" id="discografia" aria-labelledby="discografia-titulo">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="h2-sublinhado" id="discografia-titulo">Discografia</h2>
+                    <p class="section-subtitle">Clássicos com o Warlock e marcos da carreira solo</p>
+                </header>
+
+                <div class="discography-grid">
+
+                    <!-- Álbum 1: Warlock -->
+                    <article class="album-card">
+                        <div class="album-cover">
+                            <img src="images/capa_burning_the_witches.jpg"
+                                alt="Capa do álbum Burning the Witches da banda Warlock (1983)" loading="lazy" />
+                            <span class="album-badge badge-warlock">Warlock</span>
+                        </div>
+                        <div class="album-info">
+                            <time class="album-year" datetime="1983">1983</time>
+                            <h3 class="album-title">Burning the Witches</h3>
+                            <p class="album-desc">Álbum de estreia do Warlock, com a formação original da banda.</p>
+                        </div>
+                    </article>
+
+                    <!-- Álbum 2: Warlock -->
+                    <article class="album-card">
+                        <div class="album-cover">
+                            <img src="images/capa_hellbound.jpg" alt="Capa do álbum Hellbound da banda Warlock (1985)"
+                                loading="lazy" />
+                            <span class="album-badge badge-warlock">Warlock</span>
+                        </div>
+                        <div class="album-info">
+                            <time class="album-year" datetime="1985">1985</time>
+                            <h3 class="album-title">Hellbound</h3>
+                            <p class="album-desc">Segundo álbum de estúdio com o Warlock, consolidando o som pesado e
+                                melódico na Europa.</p>
+                        </div>
+                    </article>
+
+
+                    <!-- Álbum 3: Warlock -->
+                    <article class="album-card">
+                        <div class="album-cover">
+                            <img src="images/capa_trueasasteel.jpg"
+                                alt="Capa do álbum True as a Steel da banda Warlock (1986)" loading="lazy" />
+                            <span class="album-badge badge-warlock">Warlock</span>
+                        </div>
+                        <div class="album-info">
+                            <time class="album-year" datetime="1986">1986</time>
+                            <h3 class="album-title">True as a Steel</h3>
+                            <p class="album-desc">Terceiro álbum de estúdio com o Warlock, explorando temas mais
+                                sombrios e intensos.</p>
+                        </div>
+                    </article>
+
+                    <!-- Álbum 4: Warlock -->
+                    <article class="album-card">
+                        <div class="album-cover">
+                            <img src="images/capa_triumphandagony.jpg"
+                                alt="Capa do álbum Triumph and Agony da banda Warlock (1987)" loading="lazy" />
+                            <span class="album-badge badge-warlock">Warlock</span>
+                        </div>
+                        <div class="album-info">
+                            <time class="album-year" datetime="1987">1987</time>
+                            <h3 class="album-title">Triumph and Agony</h3>
+                            <p class="album-desc">Disco de platina com os hinos eternos "All We Are" e "Für Immer".</p>
+                        </div>
+                    </article>
+
+                    <!-- Álbum 3: Solo -->
+                    <article class="album-card">
+                        <div class="album-cover">
+                            <img src="images/capa_forcemajeure.jpg"
+                                alt="Capa do álbum Force Majeure de Doro Pesch (1989)" loading="lazy" />
+                            <span class="album-badge badge-solo">Solo</span>
+                        </div>
+                        <div class="album-info">
+                            <time class="album-year" datetime="1989">1989</time>
+                            <h3 class="album-title">Force Majeure</h3>
+                            <p class="album-desc">Estreia oficial sob o nome Doro, mantendo a formação clássica de
+                                Triumph and Agony.</p>
+                        </div>
+                    </article>
+
+                    <!-- Álbum 4: Solo -->
+                    <article class="album-card">
+                        <div class="album-cover">
+                            <img src="images/capa_callingtheWild.jpg"
+                                alt="Capa do álbum Calling the Wild de Doro Pesch (2000)" loading="lazy" />
+                            <span class="album-badge badge-solo">Solo</span>
+                        </div>
+                        <div class="album-info">
+                            <time class="album-year" datetime="2000">2000</time>
+                            <h3 class="album-title">Calling the Wild</h3>
+                            <p class="album-desc">Marcado por colaborações históricas com Lemmy Kilmister (Motörhead) e
+                                Slash.</p>
+                        </div>
+                    </article>
+
+                    <!-- Álbum 5: Solo -->
+                    <article class="album-card">
+                        <div class="album-cover">
+                            <img src="images/capa_conqueres.jpg"
+                                alt="Capa do álbum Conqueress - Forever Strong and Proud de Doro Pesch (2023)"
+                                loading="lazy" />
+                            <span class="album-badge badge-solo">Solo</span>
+                        </div>
+                        <div class="album-info">
+                            <time class="album-year" datetime="2023">2023</time>
+                            <h3 class="album-title">Conqueress - Forever Strong and Proud</h3>
+                            <p class="album-desc">Celebração de 40 anos de carreira com participações de Rob Halford e
+                                Sammy Hagar.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="container" id="galeria" aria-labelledby="galeria-titulo">
+            <h2 class="h2-sublinhado">Galeria</h2>
+            <p>Confira algumas imagens de Doro Pesch ao longo da carreira</p>
             <div class="galeria-container">
-                <img src="images/gallery1.jpg" alt="Imagem 1">
-                <img src="images/gallery2.webp" alt="Imagem 2">
-                <img src="images/gallery4.jpg" alt="Imagem 4">
-                <img src="images/gallery3.jpg" alt="Imagem 3">
-                <img src="images/gallery5.jpg" alt="Imagem 5">
-                <img src="images/gallery12.jpg" alt="Imagem 12">
-                <img src="images/gallery6.jpg" alt="Imagem 6">
-                <img src="images/gallery7.jpg" alt="Imagem 7">
-                <img src="images/gallery8.jpg" alt="Imagem 8">
-                <img src="images/gallery9.jpg" alt="Imagem 9">
-                <img src="images/gallery10.jpg" alt="Imagem 10">
-                <img src="images/gallery11.jpg" alt="Imagem 11">
-                <img src="images/gallery13.jpg" alt="Imagem 13">
-                <img src="images/gallery14.jpg" alt="Imagem 14">
-                <img src="images/gallery15.jpg" alt="Imagem 15">
-                <img src="images/gallery16.jpg" alt="Imagem 16">
+                <img src="images/gallery1.jpg" alt="Doro Pesch">
+                <img src="images/gallery2.jpg" alt="Doro Pesch">
+                <img src="images/gallery4.jpg" alt="Doro Pesch">
+                <img src="images/gallery3.jpg" alt="Doro Pesch">
+                <img src="images/gallery5.jpg" alt="Doro Pesch">
+                <img src="images/gallery12.jpg" alt="Doro Pesch">
+                <img src="images/gallery6.jpg" alt="Doro Pesch">
+                <img src="images/gallery7.jpg" alt="Doro Pesch">
+                <img src="images/gallery8.jpg" alt="Doro Pesch">
+                <img src="images/gallery9.jpg" alt="Doro Pesch">
+                <img src="images/gallery10.jpg" alt="Doro Pesch">
+                <img src="images/gallery11.jpg" alt="Doro Pesch">
+                <img src="images/gallery13.jpg" alt="Doro Pesch">
+                <img src="images/gallery14.jpg" alt="Doro Pesch">
+                <img src="images/gallery15.jpg" alt="Doro Pesch">
+                <img src="images/gallery16.jpg" alt="Doro Pesch">
             </div>
         </section>
 
         <section>
-            <div class="container">
-                <h2>Ouça</h2>
+            <div class="container" id="playlist" aria-labelledby="playlist-titulo">
+                <h2 class="h2-sublinhado">Ouça</h2>
                 <p>Playlist com as faixas mais tocadas da Doro Pesch no Spotify:</p>
                 <div class="play">
-                    <iframe style="border-radius:5px;" src="https://open.spotify.com/embed/artist/5GLeyUhj8B8f5pJxqZllKl?utm_source=generator&si=44e35b930b964111" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <iframe style="border-radius:5px;"
+                        src="https://open.spotify.com/embed/artist/5GLeyUhj8B8f5pJxqZllKl?utm_source=generator&si=44e35b930b964111"
+                        width="100%" height="352" frameBorder="0" allowfullscreen=""
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy"></iframe>
                 </div>
             </div>
         </section>

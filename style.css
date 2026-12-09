@@ -6,13 +6,14 @@
 }
 
 :root {
-    --primary-color: #061b2c;
-    --secondary-color: #143a5d;
-    --accent-color: #0f4a78;
-    --background-color: #03090f;
+    --primary-color: #2c2606;
+    --secondary-color: #5d5014;
+    --accent-color: #d9a84e;
+    --background-color: #030301;
     --text-color: #F2F2F2;
     --link-color: #cfdfff;
     --link-hover-color: rgba(255, 255, 255, 0.7);
+    --font-display: "Metal Mania", cursive, sans-serif;
 }
 
 /* Estilos gerais da página */
@@ -50,6 +51,7 @@ body {
   --header-height-desktop: 90vh;
   --nav-height: 4.5rem;
   --transition-speed: 0.3s;
+  --font-display: "Metal Mania", cursive, sans-serif;
 }
 
 /* Reset básico para o componente */
@@ -199,19 +201,22 @@ body {
 }
 
 .hero-content h1 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 400; /* Peso nativo da Metal Mania */
+  font-size: clamp(3rem, 7.5vw, 5.5rem);
+  letter-spacing: 0.06em;
+  line-height: 1.1;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.85);
 }
 
 .hero-subtitle {
   margin-top: 0.5rem;
   font-size: clamp(1rem, 2vw, 1.35rem);
   color: var(--color-accent);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-align: center;
 }
 
 /* =========================================
@@ -250,21 +255,26 @@ body {
   }
 }
 
-
-
-
-
-
-
-
-h2 {
-    text-align: center;
-    margin-top: 1.6rem 0;
-    font-size: 2rem;
-    background-color: var(--accent-color);
-    color: #fff;
-    border-radius: 5px;
+.h2-sublinhado {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-text);
+  position: relative;
+  padding-bottom: 10px;
+  letter-spacing: 0.09em;
 }
+
+.h2-sublinhado::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
 
 p {
     text-align: justify;
@@ -273,17 +283,118 @@ p {
     padding: 0 1.1em;
 }
 
-.imageminicio {
-    width: 100%;
-    height: auto;
-    margin: auto;
-    filter: grayscale(100%);
-    border-radius: 5px;
+/* =========================================
+   SEÇÃO SOBRE
+   ========================================= */
+.sobre-section {
+  padding: 5rem 1.5rem;
+  background-color: #121212;
+  color: var(--color-text, #ffffff);
 }
 
-.imageminicio:hover {
-    filter: grayscale(0%);
-    transition: 0.5s;
+.sobre-section .container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* -----------------------------------------
+   1. Dupla de imagens 480x600 (entre P1 e P2)
+   ----------------------------------------- */
+.sobre-comparativo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 720px;
+  margin: 2.5rem auto;
+}
+
+.comparativo-card {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 480 / 600;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.comparativo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.comparativo-card:hover img {
+  transform: scale(1.04);
+}
+
+.comparativo-card figcaption {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 1.5rem 0.75rem 0.65rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  color: var(--color-accent, #d9a84e);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Lado a lado a partir de 600px */
+@media (min-width: 600px) {
+  .sobre-comparativo {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .comparativo-card {
+    max-width: 100%;
+  }
+}
+
+/* -----------------------------------------
+   2. Slideshow Grande (80% do espaço abaixo do P2)
+   ----------------------------------------- */
+.sobre-hero-slider {
+  position: relative;
+  width: 80%;
+  aspect-ratio: 16 / 9;
+  margin: 3rem auto 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+  background-color: #1a1a1a;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+}
+
+.sobre-hero-slider .hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+}
+
+.sobre-hero-slider .hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ajuste opcional para telas muito estreitas (mantém 80% ou expande se preferir) */
+@media (max-width: 600px) {
+  .sobre-hero-slider {
+    width: 92%;
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .background-image {
@@ -318,6 +429,132 @@ p {
     border-radius: 5px;
     padding: 1em;
 }
+
+
+/* =========================================
+   SEÇÃO DISCOGRAFIA
+   ========================================= */
+.discography-section {
+  padding: 3rem 1rem;
+  background-color: #0d0d0d;
+  color: var(--color-text);
+}
+
+.discography-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  margin-bottom: 3.5rem;
+}
+
+
+.section-subtitle {
+  margin-top: 0.5rem;
+  color: #a3a3a3;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+/* Grid Responsivo (adapta-se automaticamente de 1 a 5 colunas) */
+.discography-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+/* Card do Álbum */
+.album-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #161616;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.album-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-accent);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* Espaço da Capa (Formato Quadrado 1:1) */
+.album-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #222222; /* Placeholder visível enquanto não houver imagem */
+  overflow: hidden;
+}
+
+.album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.album-card:hover .album-cover img {
+  transform: scale(1.06);
+}
+
+/* Etiqueta (Warlock vs Solo) */
+.album-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 3px;
+}
+
+.badge-warlock {
+  background-color: #59310e;
+  color: #ffffff;
+  border: 1px solid var(--color-accent);
+}
+
+.badge-solo {
+  background-color: var(--color-accent);
+  color: #121212;
+}
+
+/* Informações do Álbum */
+.album-info {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.album-year {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.08em;
+}
+
+.album-title {
+  margin: 0.35rem 0 0.65rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.album-desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #b5b5b5;
+}
+
+
 
 /* Estilo da galeria de imagens */
 .galeria-container {
