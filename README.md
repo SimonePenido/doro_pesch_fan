@@ -11,7 +11,8 @@
 
 ## 📸 Captura de Tela
 
-<img width="1366" height="582" alt="Doro" src="https://github.com/user-attachments/assets/f483156b-3f6f-4f1e-bf42-394a2a2c75dc" />
+<img width="971" height="571" alt="028 - Doro Pesch Fan -  127 0 0 1" src="https://github.com/user-attachments/assets/54b6c83d-32b6-453f-a61c-b0c97216cc17" />
+
 
 
 ## 🖼️ Funcionalidades
